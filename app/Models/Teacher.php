@@ -17,9 +17,16 @@ class Teacher extends Model
      */
     protected $fillable = [
         'name',
+        'image',
+        'job_title'
     ];
 
-    public function quotes() {
-
+    /**
+     * The quotes for the teacher
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
+     */
+    public function quotes() : \Illuminate\Database\Eloquent\Relations\BelongsToMany
+    {
+        return $this->belongsToMany(\App\Models\Quote::class);
     }
 }
